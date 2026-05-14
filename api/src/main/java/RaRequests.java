@@ -31,4 +31,16 @@ class RaRequests {
                 .body("cars[0].model.toString()",
                         CoreMatchers.equalTo("TestModel"));
     }
+
+    @Step("проврека открытия ссылки Яндекса")
+    static void getYaHomePage(){
+        RestAssured.given()
+                .when()
+                .get("https://ya.ru/")
+                .then()
+                .assertThat()
+                .statusCode(200);
+
+        System.out.println("success !! !!");
+    }
 }

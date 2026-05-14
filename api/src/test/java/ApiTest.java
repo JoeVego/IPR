@@ -147,4 +147,35 @@ public class ApiTest {
             throw new RuntimeException(exc);
         }
     }
+
+    @Tag("Repeat")
+    @Tag("Apache http")
+    @Description("повторение")
+    @DisplayName("Запрос ссылки яндекса")
+    @Test
+    public void getYaPageApache(){
+        try{
+            response = ApacheRequests.getYaHomePageByApache();
+
+            Assertions.assertNotNull(response);
+            Assertions.assertEquals(200, response.getStatusCode());
+            Allure.step("Получен успешный ответ");
+        }
+        catch (AssertionError assertExc){
+            throw new AssertionFailedError("Тест упал : " + assertExc.getMessage());
+        }
+        catch (Exception exc){
+            Allure.step("Произошла ошибка: " + exc.getMessage());
+            throw new RuntimeException(exc);
+        }
+    }
+
+    @Tag("Repeat")
+    @Tag("RestAssured")
+    @Description("повторение")
+    @DisplayName("Запрос ссылки яндекса")
+    @Test
+    public void getYaPageRa(){
+        Allure.step("get Ya page Ra test", RaRequests::getYaHomePage);
+    }
 }

@@ -89,4 +89,28 @@ class ApacheRequests {
             throw new RuntimeException("Произошла непредвиденная ошибка: " + exception.getMessage());
         }
     }
+
+    @Step("Быстрый запрос страницы яндекса для тренировки")
+    public static Response getYaHomePageByApache(){
+        try (CloseableHttpClient closeableHttpClient = HttpClients.createDefault()) {
+
+            HttpGet httpGetYaPage = new HttpGet("https://ya.ru/");
+
+
+            try (CloseableHttpResponse closeableHttpResponse = closeableHttpClient.execute(httpGetYaPage)) {
+                Allure.step("Запрос выполнен",
+                        () -> Allure.addAttachment("Запрос", String.valueOf(httpGetYaPage)));
+
+                Response response = new Response(closeableHttpResponse.getStatusLine().getStatusCode(),
+                        EntityUtils.toString(closeableHttpResponse.getEntity()));
+
+                Allure.step("Ответ получен", () -> Allure.addAttachment("Ответ", response.toString()));
+
+                System.out.println("success !! !!");
+                return response;
+            }
+        } catch (Exception exc){
+            throw new RuntimeException("Произошла непредвиденная ошибка: " + exc.getMessage());
+        }
+    }
 }

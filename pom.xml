@@ -60,6 +60,7 @@
         <junit-platform-launcher.version>1.13.4</junit-platform-launcher.version>
         <junit-jupiter-api.version>5.13.4</junit-jupiter-api.version>
         <junit-jupiter.version>5.13.4</junit-jupiter.version>
+        <!-- мог бы 1 версию джунита указать для всех артефактов -->
     </properties>
 
     <dependencyManagement>
