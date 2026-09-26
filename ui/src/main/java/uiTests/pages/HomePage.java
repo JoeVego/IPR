@@ -36,6 +36,9 @@ public class HomePage{
     @FindBy(xpath = "//a[text()='Кейсы']")
     private WebElement casesButton;
 
+    @FindBy(xpath = "//div[@class='elementor-widget-container']/p/a[@href=\"/it-akkreditatsiya\"]")
+    private WebElement techsAndCostBtn;
+
     public HomePage(WebDriver driver) {
         webDriver = driver;
         PageFactory.initElements(driver, this);
@@ -78,4 +81,7 @@ public class HomePage{
 
     @Step("нажать на кнопку кейсов")
     public void casesButtonClick(){casesButton.click();}
+
+    @Step("нажать кнопку используемый технолгии и стоимость")
+    public void techAndCostButtonClick(){techsAndCostBtn.click();}
 }

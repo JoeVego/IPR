@@ -9,6 +9,8 @@ import uiTests.pages.*;
 import uiTests.webdriver.Driver;
 
 import java.io.ByteArrayInputStream;
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.concurrent.TimeUnit;
@@ -26,6 +28,7 @@ public class PerfomanceLabTests {
     private VacancyPage vacancyPage;
     private DevopsPage devopsPage;
     private CasePage casePage;
+    private UsingTechsPage usingTechsPage;
 
     @BeforeEach
     void init() {
@@ -36,6 +39,7 @@ public class PerfomanceLabTests {
         vacancyPage = new VacancyPage(webDriver);
         devopsPage = new DevopsPage(webDriver);
         casePage = new CasePage(webDriver);
+        usingTechsPage = new UsingTechsPage(webDriver);
 
         webDriver.manage().timeouts().implicitlyWait(Duration.ofMinutes(1));
         Allure.step("tests initialized");
@@ -233,6 +237,34 @@ public class PerfomanceLabTests {
 
         Allure.step("Але хоп, падаем тут", () -> {
             throw new AssertionFailedError();
+        });
+    }
+
+    @Tag("UI")
+    @Tag("Cost")
+    @Description("Проверяем цену на АТ)")
+    @Owner("Pupsen")
+    @DisplayName("At cost")
+    @ExtendWith(CustomException.class)
+    @Test
+    public void testAtServiceCost(){
+        int cost = 350000;
+
+        Allure.step("Открытие главной страницы", () ->{
+            webDriver.get(getProperty("homepage"));
+            takeScreenshot();
+            Assertions.assertTrue(homePage.isNewsHeadDisplayed());
+        });
+
+        Allure.step("Переход на страницу Используемые технологии и стоимость", () -> {
+            homePage.techAndCostButtonClick();
+            takeScreenshot();
+            Assertions.assertTrue(usingTechsPage.isHeaderDisplayed());
+        });
+
+        Allure.step("Проверка стоимости услуг АТ = " + cost, () -> {
+            Assertions.assertEquals(BigInteger.valueOf(350000), usingTechsPage.getCostOfAtService());
+            Allure.step("стоимость услуг Ат соответствует");
         });
     }
 
